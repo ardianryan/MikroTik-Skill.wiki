@@ -71,17 +71,17 @@ When you launch `mtik` in an interactive terminal, the interface boots into a de
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │            MIKROTIK NETDEVOPS SUITE • ROUTER GATEWAY & LOGIN                 │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│  [1] PILIH ROUTER TERSIMPAN     [2] + TAMBAH ROUTER BARU                     │
+│  [1] SELECT SAVED ROUTER        [2] + ADD NEW ROUTER                         │
 │                                                                              │
-│  DAFTAR ROUTER TERDAFTAR (FLEET):                                            │
-│  Pilih router lalu tekan [Enter] untuk login & buka dashboard bersidebar.   │
+│  REGISTERED FLEET ROUTERS:                                                   │
+│  Select a router and press [Enter] to authenticate and open the dashboard.   │
 │                                                                              │
 │  ▶ core-router-01    192.168.88.1:443   admin      REST (443/80)  [RB5009]   │
 │    edge-branch-02    10.10.0.1:8728     noc_ops    API (8728)     [hEX S]    │
 │    datacenter-gw     172.16.1.1:443     operator   REST (443/80)  [CCR2004]  │
 │                                                                              │
 │ ──────────────────────────────────────────────────────────────────────────── │
-│ [↑/↓] Pilih  [Enter] Login & Buka Dashboard  [A] Tambah  [D] Hapus  [Q] Keluar  │
+│ [↑/↓] Select  [Enter] Login & Launch Dashboard  [A] Add  [D] Delete [Q] Quit │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -90,20 +90,20 @@ When you launch `mtik` in an interactive terminal, the interface boots into a de
 |---|---|
 | `[↑]` / `[↓]` | Select between registered fleet routers |
 | `[Enter]` | Authenticate, test connectivity, and launch the sidebar dashboard |
-| `[1]` | Switch to **Pilih Router Tersimpan** tab |
-| `[2]` or `[A]` | Switch to **+ Tambah Router Baru** onboarding form |
+| `[1]` | Switch to **Select Saved Router** tab |
+| `[2]` or `[A]` | Switch to **+ Add New Router** onboarding form |
 | `[D]` | Delete highlighted router from local encrypted fleet store |
 | `[Q]` | Exit application cleanly |
 
 #### Onboarding a New Router (`[2]` or `[A]`)
 The onboarding screen guides you through registering new router hardware:
-- **Nama Label**: Human-readable device tag (e.g. `core-jkt-01`).
+- **Router Name**: Human-readable device tag (e.g. `core-jkt-01`).
 - **Host / IP**: IPv4 or IPv6 management address or FQDN.
 - **Protocol / Mode**: Press `[Space]` to toggle between **REST API (443/80)** and **Binary API (8728)**.
 - **Port**: Auto-fills `443` or `8728` based on selected mode.
 - **Username**: Management username (e.g., `admin`).
 - **Password**: Password input (masked as `••••••` on screen).
-- **Model Hardware**: Router model note (e.g., `RB5009UG+S+IN`).
+- **Hardware Model**: Router model note (e.g., `RB5009UG+S+IN`).
 
 Press `[Enter]` on the final field to test connection, encrypt credentials into AES-256 vault, and enter the dashboard immediately.
 
@@ -158,7 +158,7 @@ When authenticating against physical routers, network conditions can fail in sev
 
 ### Common Failure Modes & Quick Remediation
 
-#### 1. `401 Unauthorized: Username atau Password Salah`
+#### 1. `401 Unauthorized: Invalid Username or Password`
 - **Cause**: The credentials provided do not match RouterOS user database.
 - **Diagnostics on RouterOS**:
   ```routeros
@@ -167,7 +167,7 @@ When authenticating against physical routers, network conditions can fail in sev
   ```
 - **Fix**: Check caps lock, verify group permissions (`read`, `write`, `api`, `rest-api`), or reset password via console.
 
-#### 2. `Koneksi Gagal (Timeout): Port REST/API tidak merespons (6s timeout)`
+#### 2. `Connection Failed (Timeout): Port REST/API did not respond (6s timeout)`
 - **Cause**: Port 443/80/8728 is dropped by firewall filter or host IP is unreachable.
 - **Diagnostics on RouterOS**:
   ```routeros

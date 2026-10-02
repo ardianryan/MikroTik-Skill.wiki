@@ -92,7 +92,7 @@ try {
   });
 
   if (response.status === 401) {
-    throw new Error('401 Unauthorized: Username atau Password Salah');
+    throw new Error('401 Unauthorized: Invalid username or password');
   }
 
   if (!response.ok) {
@@ -102,7 +102,7 @@ try {
   return await response.json();
 } catch (err: any) {
   if (err.name === 'TimeoutError' || err.message?.includes('aborted')) {
-    throw new Error('Koneksi Gagal (Timeout): Port REST/API tidak merespons dalam 6 detik.');
+    throw new Error('Connection Failed (Timeout): REST/API port did not respond within 6 seconds.');
   }
   throw err;
 }
